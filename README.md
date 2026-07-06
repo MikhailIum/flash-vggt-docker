@@ -64,10 +64,25 @@ You can download the checkpoints for single-forward and streaming variants of Fl
 mkdir -p ckpts
 
 # Download the standard model
-huggingface-cli download ZipW/FlashVGGT flashvggt.pt --local-dir ckpts
+hf download ZipW/FlashVGGT flashvggt.pt --local-dir ckpts
 
 # Download the streaming model
-huggingface-cli download ZipW/FlashVGGT flashvggt_stream.pt --local-dir ckpts
+hf download ZipW/FlashVGGT flashvggt_stream.pth --local-dir ckpts
+```
+
+### If you want to use docker
+
+After downloading checkpoints:
+
+```bash 
+# Build the Docker image
+make build
+
+# Run the Docker image
+make DATA_DIR={YOUR_DATA_DIR} run
+
+# Inside the container, install the package
+pip install . --no-deps
 ```
 
 ## Quick Start
@@ -78,7 +93,7 @@ We provide a demo script `demo_o3d.py` to visualize the 3D reconstruction result
 #### Standard FlashVGGT Inference:
 To run the standard FlashVGGT model on a folder of images:
 ```bash
-python demo_o3d.py \
+python3 demo_o3d.py \
     --model FlashVGGT \
     --image_folder ./examples/garden/ \
     --output_dir outputs/
@@ -87,7 +102,7 @@ python demo_o3d.py \
 #### Streaming FlashVGGT Inference:
 To run the streaming variant (FlashVGGTStream) which is optimized for longer sequences:
 ```bash
-python demo_o3d.py \
+python3 demo_o3d.py \
     --model FlashVGGTStream \
     --image_folder ./examples/garden/ \
     --chunksize 10 \
@@ -117,9 +132,9 @@ The evaluation code is based on [MonST3R](https://github.com/Junyi42/monst3r/blo
 
 You can use the following command to evaluate the model.
 ```bash
-python eval.py --config-name dense_recon num_frames=100 save_name=dense_recon_100
-python eval.py --config-name dense_recon num_frames=500 save_name=dense_recon_500
-python eval.py --config-name dense_recon num_frames=1000 save_name=dense_recon_1000
+python3 eval.py --config-name dense_recon num_frames=100 save_name=dense_recon_100
+python3 eval.py --config-name dense_recon num_frames=500 save_name=dense_recon_500
+python3 eval.py --config-name dense_recon num_frames=1000 save_name=dense_recon_1000
 ```
 
 The evaluation results are saved in the `eval/logs/dense_recon` folder.

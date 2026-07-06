@@ -1,0 +1,32 @@
+services:
+  flash-vggt:
+    build:
+      context: ./
+      dockerfile: ./Dockerfile
+    image: flash-vggt:latest
+    restart: unless-stopped
+    network_mode: host
+    ipc: host
+    environment:
+      - QT_X11_NO_MITSHM=1
+      - NVIDIA_VISIBLE_DEVICES=0    # <-- only use cuda:0
+      - NVIDIA_DRIVER_CAPABILITIES=all
+      - DISPLAY=$DISPLAY
+      - VGL_DISPLAY=${RENDER_DISPLAY:-":1"}
+    volumes:
+      - /tmp/.X11-unix/:/tmp/.X11-unix
+      - $ROOT_DIR/:/home/user/flash-vggt
+      - .cache/:/home/user/.cache/
+      - .models_cache/:/root/.cache/
+      - $DATA_DIR/:/data
+    runtime: nvidia
+    privileged: true
+    command: bash
+
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              device_ids: ['0']       # <-- pin to GPU 0
+              capabilities: [gpu]

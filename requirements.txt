@@ -8,6 +8,7 @@ einops
 safetensors
 tqdm
 open3d
+natsort
 # for training
 kornia
 hydra-core
